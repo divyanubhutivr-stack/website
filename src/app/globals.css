@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-saffron-500 ring-offset-2 ring-offset-cream; }
+  ::selection { @apply bg-saffron-200 text-ink; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-saffron-600; }
+  .eyebrow::before { content: ""; @apply h-px w-6 bg-current; }
+  .h-section { @apply text-3xl font-semibold leading-tight text-plum-700 sm:text-4xl lg:text-[2.75rem]; }
+  .lede { @apply text-lg leading-relaxed text-ink/70; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]; }
+  .btn-primary { @apply btn bg-saffron-500 text-white shadow-[0_8px_24px_-8px_rgba(236,98,35,0.7)] hover:bg-saffron-600; }
+  .btn-plum { @apply btn bg-plum-500 text-white hover:bg-plum-600; }
+  .btn-ghost { @apply btn border border-white/30 hover:bg-white/10; }
+  .btn-outline { @apply btn border border-plum-200 bg-white text-plum-600 hover:border-plum-400; }
+  .card { @apply rounded-3xl border border-plum-100 bg-white shadow-[0_1px_0_rgba(75,46,91,0.04),0_12px_32px_-16px_rgba(75,46,91,0.18)]; }
+  .field { @apply w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-saffron-400 focus:outline-none focus:ring-4 focus:ring-saffron-100; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-plum-600/80; }
+  .tbd { @apply inline-flex items-center gap-1 rounded-md border border-dashed border-saffron-400 bg-saffron-50 px-1.5 py-0.5 text-[0.85em] font-medium text-saffron-700; }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.mandala {
+  background-image:
+    repeating-radial-gradient(circle at center, rgba(255,255,255,0.06) 0 1px, transparent 1px 28px),
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,0.05) 0 2deg, transparent 2deg 15deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
