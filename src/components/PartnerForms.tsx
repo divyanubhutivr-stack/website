@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LeadForm } from "./LeadForm";
 import { baseContactFields, type Field } from "@/lib/fields";
 import { tiers } from "@/content/catalog";
@@ -74,24 +74,32 @@ export function PartnerForms() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  // On phones the tab strip scrolls sideways: keep the chosen tab in view.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const el = strip?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (strip && el) strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+  }, [tab]);
+
   const active = TABS.find((t) => t.id === tab)!;
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex gap-1 overflow-x-auto border-b border-plum-100 bg-plum-50/50 p-2" role="tablist">
+      <div ref={tabsRef} className="relative flex snap-x gap-1 overflow-x-auto border-b border-plum-100 bg-plum-50/50 p-2 [scrollbar-width:none]" role="tablist">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={t.id === tab}
             onClick={() => setTab(t.id)}
-            className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition ${t.id === tab ? "bg-white text-plum-700 shadow-sm" : "text-ink/55 hover:text-plum-600"}`}
+            className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition ${t.id === tab ? "bg-white text-plum-700 shadow-sm" : "text-ink/55 hover:text-plum-600"}`}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div className="p-6 sm:p-8">
+      <div className="p-5 sm:p-8">
         {tab === "jv" && (
           <p className="mb-6 rounded-xl bg-saffron-50 px-4 py-3 text-sm text-saffron-700">Joint ventures are offered only to partners committing to <b>5 or more locations</b> together.</p>
         )}

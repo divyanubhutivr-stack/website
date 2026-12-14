@@ -55,7 +55,7 @@ export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; 
 
 export function ArrowLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`group inline-flex items-center gap-1.5 text-sm font-semibold text-saffron-600 ${className}`}>
+    <Link href={href} className={`group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-saffron-600 ${className}`}>
       {children}
       <span className="transition-transform group-hover:translate-x-1" aria-hidden>→</span>
     </Link>
@@ -64,7 +64,7 @@ export function ArrowLink({ href, children, className = "" }: { href: string; ch
 
 export function EmptyTestimonials({ kind }: { kind: "visitor" | "partner" }) {
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="swipe-row">
       {[0, 1, 2].map((i) => (
         <div key={i} className="rounded-3xl border-2 border-dashed border-plum-200 bg-white/60 p-6">
           <div className="flex gap-1 text-saffron-300" aria-hidden>{"★★★★★"}</div>

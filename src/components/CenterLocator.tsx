@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Clock, Film, MapPin, Navigation, Phone, Search } from "lucide-react";
+import { ChevronDown, Clock, Film, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { centers, states } from "@/content/centers";
 import { Tbd } from "./ui";
 
+/** On phones the list starts with this many centres, so the page stays short. Larger screens show all. */
+const PHONE_PREVIEW = 6;
+
 export function CenterLocator() {
+  const [showAll, setShowAll] = useState(false);
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const [query, setQuery] = useState<{ state: string; city: string }>({ state: "", city: "" });
@@ -32,6 +36,7 @@ export function CenterLocator() {
         onSubmit={(e) => {
           e.preventDefault();
           setQuery({ state, city });
+          setShowAll(false);
         }}
         className="card grid gap-3 p-3 sm:grid-cols-[1fr_1fr_auto] sm:p-4"
       >
@@ -54,10 +59,10 @@ export function CenterLocator() {
       </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {results.map((c) => {
+        {results.map((c, i) => {
           const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${c.city}, ${c.state}`)}`;
           return (
-            <article key={c.id} className="card flex flex-col p-5">
+            <article key={c.id} className={`card flex-col p-5 ${i >= PHONE_PREVIEW && !showAll ? "hidden sm:flex" : "flex"}`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-saffron-600">{c.venueType}</p>
@@ -83,6 +88,12 @@ export function CenterLocator() {
           );
         })}
       </div>
+
+      {results.length > PHONE_PREVIEW && !showAll && (
+        <button type="button" onClick={() => setShowAll(true)} className="btn-outline mt-5 w-full sm:hidden">
+          Show all {results.length} centres <ChevronDown size={16} />
+        </button>
+      )}
     </div>
   );
 }

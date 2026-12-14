@@ -96,7 +96,7 @@ export default function Home() {
           <SectionHead center eyebrow="Trusted by" title="Tourism boards, temples and well-known brands" />
         </div>
         <div className="mt-12"><LogoWall /></div>
-        <div className="wrap mt-20 grid gap-14">
+        <div className="wrap mt-20 grid grid-cols-1 gap-14">
           <div>
             <div className="flex items-end justify-between gap-4">
               <h3 className="text-2xl font-semibold text-plum-700">Voices of devotion & wonder</h3>

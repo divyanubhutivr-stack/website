@@ -9,5 +9,8 @@ export function project(lat: number, lng: number) {
   const x = (lng - LON0) * X_PER_DEG;
   const m = Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
   const y = K * m + B;
-  return { x, y };
+  // Round so server (Node) and browser render identical SVG: their Math.log/tan can differ in the last digit,
+  // which React reports as a hydration mismatch.
+  const r = (n: number) => Math.round(n * 100) / 100;
+  return { x: r(x), y: r(y) };
 }

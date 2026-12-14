@@ -77,7 +77,7 @@ export function LogoWall({ dark }: { dark?: boolean }) {
 export function Testimonials({ items, kind }: { items: Testimonial[]; kind: "visitor" | "partner" }) {
   if (!items.length) return <EmptyTestimonials kind={kind} />;
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="swipe-row">
       {items.map((t, i) => (
         <figure key={i} className="card flex flex-col p-6">
           {t.rating && <div className="text-saffron-500" aria-label={`${t.rating} out of 5`}>{"★".repeat(t.rating)}<span className="text-plum-100">{"★".repeat(5 - t.rating)}</span></div>}

@@ -63,9 +63,9 @@ export default function FranchisePage() {
 
         <ol className="mx-auto mt-16 grid max-w-4xl gap-3 sm:grid-cols-5">
           {path.map((p, i) => (
-            <li key={p} className="relative rounded-2xl bg-sand p-4 text-center">
+            <li key={p} className="relative flex items-center gap-4 rounded-2xl bg-sand px-5 py-3 sm:block sm:p-4 sm:text-center">
               <span className="font-display text-2xl font-bold text-saffron-500">{i + 1}</span>
-              <p className="mt-1 text-sm font-medium text-plum-700">{p}</p>
+              <p className="text-sm font-medium text-plum-700 sm:mt-1">{p}</p>
             </li>
           ))}
         </ol>

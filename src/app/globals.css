@@ -4,7 +4,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-cream text-ink font-sans antialiased; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
   h1, h2, h3, h4 { @apply font-display tracking-tight; }
   :focus-visible { @apply outline-none ring-2 ring-saffron-500 ring-offset-2 ring-offset-cream; }
   ::selection { @apply bg-saffron-200 text-ink; }
@@ -22,8 +23,12 @@
   .btn-ghost { @apply btn border border-white/30 hover:bg-white/10; }
   .btn-outline { @apply btn border border-plum-200 bg-white text-plum-600 hover:border-plum-400; }
   .card { @apply rounded-3xl border border-plum-100 bg-white shadow-[0_1px_0_rgba(75,46,91,0.04),0_12px_32px_-16px_rgba(75,46,91,0.18)]; }
-  .field { @apply w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-saffron-400 focus:outline-none focus:ring-4 focus:ring-saffron-100; }
+  .field { @apply w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-base text-ink sm:text-sm placeholder:text-ink/40 transition focus:border-saffron-400 focus:outline-none focus:ring-4 focus:ring-saffron-100; }
   .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-plum-600/80; }
+  /* Phone: a swipeable row of cards that peek in from the right. From md up: a normal grid. */
+  .swipe-row { @apply -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0; scrollbar-width: none; }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { @apply w-[85%] shrink-0 snap-start md:w-auto; }
   .tbd { @apply inline-flex items-center gap-1 rounded-md border border-dashed border-saffron-400 bg-saffron-50 px-1.5 py-0.5 text-[0.85em] font-medium text-saffron-700; }
 }
 
