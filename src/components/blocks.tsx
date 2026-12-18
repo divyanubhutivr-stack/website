@@ -182,10 +182,10 @@ export function CentrePhotoGallery() {
 }
 
 /** Upcoming projects & new content (brief §11). */
-export function UpcomingList({ dark }: { dark?: boolean }) {
+export function UpcomingList({ dark, hideProducts }: { dark?: boolean; hideProducts?: boolean }) {
   return (
     <div className="grid gap-4 md:grid-cols-3">
-      {upcoming.map((u) => (
+      {upcoming.filter((u) => !(hideProducts && u.kind === "New product")).map((u) => (
         <article key={u.title} className={`flex flex-col rounded-3xl p-6 ${dark ? "border border-white/10 bg-white/5" : "card"}`}>
           <span className={`inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${u.kind === "Project" ? "bg-gold-400/20 text-gold-600" : "bg-saffron-500/15 text-saffron-600"} ${dark ? "!text-gold-300" : ""}`}>
             <Sparkles size={12} /> {u.kind}

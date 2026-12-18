@@ -407,10 +407,13 @@ export const partnerTestimonials: Testimonial[] = [];
 
 /* ───────────────────────── Upcoming (brief §11) ───────────────────────── */
 
-export type Upcoming = { kind: "Project" | "New content"; title: string; body: string; when: string | null };
+export type Upcoming = { kind: "Project" | "New content" | "New product"; title: string; body: string; when: string | null };
 
 export const upcoming: Upcoming[] = [
   { kind: "Project", title: "Gujarat master franchise", body: "20+ immersive stations across Gujarat with Savani Heritage Pvt. Ltd., the team behind 800+ temple & heritage restoration projects.", when: null },
+  { kind: "New product", title: "Spiritual Dome", body: "A travelling 360° dome where 30 people take a sacred journey together, no headsets needed.", when: "In development" },
+  { kind: "New product", title: "Immersive Darshan Room", body: "A 10-minute wall-and-floor darshan for 6–8 people, inside our VR centres.", when: "In development" },
+  { kind: "New product", title: "AntarYatra", body: "The Chakra Dhyana Dome: a 25-minute guided journey through the seven chakras.", when: "In development" },
   { kind: "New content", title: "Festive editions", body: "Special releases for Mahashivratri, Janmashtami, Navratri and Diwali.", when: "Every festival season" },
   { kind: "New content", title: "Seasonal show refresh", body: "Every centre gets new spiritual and heritage shows every 3–4 months.", when: "Every 3–4 months" },
 ];
@@ -444,3 +447,185 @@ export const roiDefaults = {
   showMinutes: 12, // show + changeover, used for seat capacity check
   hoursPerDay: 10,
 };
+
+/* ───────────────────────── New products (in development) ───────────────────────── */
+/* From the AntarYatra, Spiritual Dome and Immersive Darshan Room decks. No prices, budgets or projections on the site. */
+
+export type NewProduct = {
+  id: string;
+  name: string;
+  subtitle: string;
+  tagline: string;
+  summary: string;
+  image: string;
+  gallery: { src: string; caption: string }[];
+  stats: { value: string; label: string }[];
+  highlights: { icon: string; title: string; body: string }[];
+  journeys?: string[];
+  places?: string[];
+  flowTitle: string;
+  flow: { title: string; body: string }[];
+  tech: { title: string; body: string }[];
+  space: { label: string; value: string }[];
+  notes: string[];
+};
+
+export const chakras = [
+  { name: "Muladhara", place: "Base of spine", see: "Earth, yellow square", hear: "Laṁ", act: "Feel grounded" },
+  { name: "Svadhishthana", place: "Lower abdomen", see: "Water, white crescent", hear: "Vaṁ", act: "Breathe and flow" },
+  { name: "Manipura", place: "Navel", see: "Fire, red triangle", hear: "Raṁ", act: "Feel the inner sun" },
+  { name: "Anahata", place: "Heart", see: "Air, hexagram", hear: "Yaṁ", act: "Hand on heart" },
+  { name: "Vishuddha", place: "Throat", see: "Space, white circle", hear: "Haṁ", act: "Gentle humming" },
+  { name: "Ajna", place: "Between the eyebrows", see: "One point of light", hear: "Oṁ", act: "Focus there" },
+  { name: "Sahasrara", place: "Crown", see: "Thousand-petal lotus", hear: "Silence", act: "Just rest" },
+];
+
+export const newProducts: NewProduct[] = [
+  {
+    id: "spiritual-dome",
+    name: "Spiritual Dome",
+    subtitle: "Sacred journeys for everyone, together",
+    tagline: "One dome. Thirty people. One sacred journey.",
+    summary: "A 360° dome where 30 people watch a sacred journey together, all around them. No headsets, so elders and children sit comfortably side by side. The dome travels to melas, schools and temple towns.",
+    image: "/media/products/spiritual-dome.jpg",
+    gallery: [
+      { src: "/media/products/spiritual-dome-inside.jpg", caption: "Inside: 30 people seated, the journey all over the dome" },
+      { src: "/media/products/spiritual-dome-outdoor.jpg", caption: "One dome, many places: melas, schools and temple towns" },
+    ],
+    stats: [
+      { value: "30", label: "people watch together" },
+      { value: "20", label: "minute sacred journey" },
+      { value: "0", label: "headsets needed" },
+    ],
+    highlights: [
+      { icon: "Users", title: "For everyone", body: "Families, elders and children experience it together, seated on cushions and bean bags." },
+      { icon: "Truck", title: "Travels to you", body: "One dome that moves between centres, temple towns, schools, melas and events." },
+      { icon: "Film", title: "From our own library", body: "Divyanubhuti's 360° films, converted for the full dome." },
+    ],
+    journeys: ["Kailash Mansarovar", "Underwater Bhet Dwarka", "Ram Setu", "Vishwaroop"],
+    places: ["Our centres", "Temple towns", "Schools", "Melas & festivals", "Hotels & events"],
+    flowTitle: "What happens inside",
+    flow: [
+      { title: "Queue", body: "Book, wait, footwear outside" },
+      { title: "Enter", body: "30 people, one batch" },
+      { title: "Sit", body: "Cushions and bean bags" },
+      { title: "Welcome", body: "Where are we going?" },
+      { title: "Journey", body: "The 20-minute show" },
+      { title: "Darshan", body: "The big moment" },
+      { title: "Reflect", body: "Story and silence" },
+      { title: "Exit", body: "Photo outside" },
+    ],
+    tech: [
+      { title: "Dome film", body: "Our 360° film, converted for the dome" },
+      { title: "Media server", body: "Plays film, sound and lights together" },
+      { title: "Laser + mirror", body: "One bright projector; a mirror spreads the image over the whole dome" },
+      { title: "Surround sound", body: "Sound all around, soft and clear" },
+      { title: "Cool and safe", body: "AC, blower backup and operator control" },
+    ],
+    space: [
+      { label: "Dome", value: "7–8 m, 30 seats" },
+      { label: "Floor", value: "About 25 × 25 ft clear" },
+      { label: "Ceiling (indoors)", value: "14–15 ft" },
+      { label: "Also needed", value: "Queue, footwear, control and storage area" },
+      { label: "Outdoors", value: "Flat ground, anchoring, shade, power, fencing" },
+    ],
+    notes: ["Two shows every hour", "Fire certificate, two exits and blower backup", "AC, crowd control and no strobe lights"],
+  },
+  {
+    id: "darshan-room",
+    name: "Immersive Darshan Room",
+    subtitle: "Sacred journeys, together",
+    tagline: "A small dark room. A sacred journey fills the wall and floor.",
+    summary: "6–8 people sit together while a 10-minute sacred journey fills the wall and the floor around them. No headsets, nothing to clean or charge, and it fits inside an existing Divyanubhuti VR centre.",
+    image: "/media/products/darshan-room.jpg",
+    gallery: [
+      { src: "/media/products/darshan-room-inside.jpg", caption: "Wall and floor become one picture" },
+      { src: "/media/products/darshan-room-journeys.jpg", caption: "Four sacred journeys: Bhet Dwarka, Kailash Mansarovar, Ram Setu, Vishwaroop" },
+      { src: "/media/products/darshan-room-family.jpg", caption: "Children, parents and elders, side by side" },
+    ],
+    stats: [
+      { value: "6–8", label: "people together" },
+      { value: "10", label: "minutes per show" },
+      { value: "0", label: "headsets needed" },
+    ],
+    highlights: [
+      { icon: "Users", title: "Whole family", body: "Children, parents and elders watch side by side. No one is left outside the experience." },
+      { icon: "Sparkles", title: "No headsets", body: "Nothing to clean, break, charge or lose." },
+      { icon: "Building2", title: "Easy add-on", body: "Fits inside an existing VR centre." },
+      { icon: "Ticket", title: "Combo visit", body: "A VR show and the darshan room in one visit." },
+    ],
+    journeys: ["Bhet Dwarka — underwater city", "Kailash Mansarovar — sacred mountain and lake", "Ram Setu — bridge across the ocean", "Vishwaroop — the cosmic form"],
+    flowTitle: "10 minutes inside",
+    flow: [
+      { title: "Enter and sit", body: "Benches and cushions" },
+      { title: "Lights dim", body: "The room goes quiet" },
+      { title: "Map and invocation", body: "Where are we going?" },
+      { title: "The journey", body: "Wall and floor come alive" },
+      { title: "Darshan moment", body: "Bell, light, stillness" },
+      { title: "Story", body: "Meaning in simple words" },
+      { title: "Lights up", body: "Reflect and exit" },
+    ],
+    tech: [
+      { title: "360° film", body: "From our library" },
+      { title: "Media PC", body: "Converts and maps the view" },
+      { title: "Short-throw laser projector", body: "Ceiling mounted" },
+      { title: "Surround sound", body: "Narration, music and bell" },
+      { title: "Aroma and soft fog", body: "Optional. Gentle, never heavy" },
+      { title: "One-button control", body: "The operator presses play. That is all" },
+    ],
+    space: [
+      { label: "Room", value: "10 × 12 ft, one small room" },
+      { label: "Ceiling", value: "9 ft or more" },
+      { label: "Wall", value: "Smooth, matte" },
+      { label: "Light", value: "Full blackout" },
+      { label: "Comfort", value: "AC + ventilation" },
+      { label: "Outside", value: "Queue + ticket point" },
+    ],
+    notes: ["Step-free entry and wheelchair space", "Seating choice, captions, emergency light and exit", "No strobe lights; next group enters in 5 minutes"],
+  },
+  {
+    id: "antaryatra",
+    name: "AntarYatra",
+    subtitle: "The Chakra Dhyana Dome",
+    tagline: "A guided inner journey through the seven chakras.",
+    summary: "10 people lie on mats inside a dome for a 25-minute guided journey through the 7 chakras, from the base of the spine to the crown. Visuals, sound, mantra, breath and gentle vibration, with a facilitator guiding every step live.",
+    image: "/media/products/antaryatra-dome.jpg",
+    gallery: [
+      { src: "/media/products/antaryatra-meditation.jpg", caption: "Focus the mind, breathe slowly, chant the mantra" },
+    ],
+    stats: [
+      { value: "10", label: "people on mats" },
+      { value: "25", label: "minute guided journey" },
+      { value: "7", label: "chakras, bottom to top" },
+    ],
+    highlights: [
+      { icon: "Eye", title: "See", body: "Each chakra's lotus and symbol, projected above you." },
+      { icon: "Music", title: "Hear", body: "Sound and the chakra's mantra, with silence at the crown." },
+      { icon: "Wind", title: "Breathe & feel", body: "Slow breath and gentle vibration, guided live by a facilitator." },
+    ],
+    flowTitle: "Inside: 25 minutes",
+    flow: [
+      { title: "Enter", body: "Step into the dome" },
+      { title: "Lie down", body: "10 mats in a circle" },
+      { title: "Breathe", body: "Settle the breath" },
+      { title: "7 chakras", body: "Bottom to top, about 3 minutes each" },
+      { title: "Silence", body: "Rest at the crown" },
+      { title: "Open eyes", body: "Slowly return" },
+      { title: "Exit calm", body: "Carry the stillness" },
+    ],
+    tech: [
+      { title: "Each chakra, one formula", body: "Focus on the place, see the lotus, slow breath, chant the mantra, feel the vibration, silence" },
+      { title: "Chakra light above", body: "Projector and mirror fill the dome ceiling" },
+      { title: "Speakers", body: "Sound and mantra all around" },
+      { title: "Soft light", body: "A calm, warm space" },
+    ],
+    space: [
+      { label: "Dome", value: "6 m" },
+      { label: "Floor", value: "20 × 20 ft" },
+      { label: "Ceiling", value: "10–12 ft" },
+      { label: "Inside", value: "10 mats + facilitator" },
+      { label: "Also needed", value: "Entry, 2 exits, control, AC, blower" },
+    ],
+    notes: ["Chakras are a yoga meditation tradition, not physical organs", "This is a meditation experience, not a medical treatment"],
+  },
+];

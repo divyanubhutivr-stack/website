@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { IndiaMap } from "@/components/IndiaMap";
 import { CtaBand, LogoWall, ProductPillars, ShowCard, UpcomingList } from "@/components/blocks";
 import { ArrowLink, Ornament, SectionHead } from "@/components/ui";
-import { foundation, shows } from "@/content/catalog";
+import { foundation, newProducts, shows } from "@/content/catalog";
 import { centers, states } from "@/content/centers";
 import { site } from "@/content/site";
 
@@ -77,6 +77,34 @@ export default function Home() {
         <div className="mt-12"><ProductPillars /></div>
       </section>
 
+      {/* New products */}
+      <section className="relative overflow-hidden bg-plum-900 py-24 text-white">
+        <div className="mandala absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full opacity-50" aria-hidden />
+        <div className="wrap relative">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead dark eyebrow="New from Divyanubhuti" title="Three new ways to experience the sacred" />
+            <Link href="/new-products" className="text-sm font-semibold text-saffron-400 hover:underline">See all new products →</Link>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {newProducts.map((p) => (
+              <Link key={p.id} href={`/new-products#${p.id}`} className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition hover:-translate-y-1 hover:border-saffron-400/50">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.image} alt={`${p.name} concept`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                  <span className="absolute left-3 top-3 rounded-full bg-gold-400 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-plum-900">New</span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold">{p.name}</h3>
+                  <p className="text-sm text-saffron-400">{p.subtitle}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{p.tagline}</p>
+                  <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/55">{p.stats.map((s) => <span key={s.label}><b className="text-gold-300">{s.value}</b> {s.label}</span>)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Footprint map */}
       <section className="relative overflow-hidden bg-plum-800 py-24 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(236,98,35,0.2),transparent_50%)]" aria-hidden />
@@ -119,7 +147,7 @@ export default function Home() {
             <SectionHead dark eyebrow="Coming next" title="Upcoming projects & new content" />
             <Link href="/experiences#upcoming" className="text-sm font-semibold text-saffron-400 hover:underline">More on what&apos;s next →</Link>
           </div>
-          <div className="mt-10"><UpcomingList dark /></div>
+          <div className="mt-10"><UpcomingList dark hideProducts /></div>
         </div>
       </section>
 

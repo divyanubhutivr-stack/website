@@ -51,6 +51,7 @@ export const nav = [
 ];
 
 export const navMore = [
+  { href: "/new-products", label: "New Products ✦" },
   { href: "/collaboration", label: "Collaboration & Tenders" },
   { href: "/distribution", label: "Distribution Ship" },
   { href: "/service-center", label: "VR Service Centers" },

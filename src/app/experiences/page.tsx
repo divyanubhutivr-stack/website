@@ -7,7 +7,7 @@ import { VideoGallery } from "@/components/VideoGallery";
 import { LeadForm } from "@/components/LeadForm";
 import { baseContactFields } from "@/lib/fields";
 import { Ornament, PageHero, SectionHead } from "@/components/ui";
-import { shows, visitorTestimonials } from "@/content/catalog";
+import { newProducts, shows, visitorTestimonials } from "@/content/catalog";
 
 export const metadata: Metadata = {
   title: "Experiences & Centre Locator",
@@ -41,6 +41,22 @@ export default function ExperiencesPage() {
         <SectionHead center eyebrow="Designed & delivered in-house" title="VR setups, VR domes and 3D rooms" lede="Divyanubhuti designs, builds and delivers every immersive setup itself. Here is how each one looks in real life." />
         <Ornament className="mt-6" />
         <div className="mt-12"><ProductShowcase /></div>
+        <div className="mt-16 rounded-[2rem] bg-plum-800 p-6 text-white sm:p-10">
+          <p className="eyebrow !text-gold-300">New · in development</p>
+          <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">Three new formats are coming</h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {newProducts.map((p) => (
+              <Link key={p.id} href={`/new-products#${p.id}`} className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-3 transition hover:border-saffron-400/50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt="" className="h-16 w-24 shrink-0 rounded-xl object-cover" loading="lazy" />
+                <span>
+                  <span className="block font-semibold">{p.name}</span>
+                  <span className="block text-xs text-white/60">{p.subtitle}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
         <div className="mt-16">
           <h3 className="text-center text-2xl font-semibold text-plum-700">Demonstration videos</h3>
           <div className="mt-6"><VideoGallery kind="demo" /></div>

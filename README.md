@@ -25,6 +25,7 @@ Built from the PRD, then reworked to follow the **Website Improvement & Redesign
 |---|---|---|
 | Home: short summary + pathways (§11) | `/` | `src/app/page.tsx` |
 | About: Vision, Goal, Mission, Journey (§5) | `/about` | `src/app/about/page.tsx` |
+| New products: Spiritual Dome, Immersive Darshan Room, AntarYatra (no prices shown) | `/new-products` | `src/app/new-products/page.tsx` (content in `newProducts`, `chakras` in `catalog.ts`; concept images in `/public/media/products/`) |
 | Experiences: product walkthroughs, signature darshans, centre locations, videos, upcoming (§2–4, §11) | `/experiences` | `src/app/experiences/page.tsx` |
 | Franchise: plan pop-ups, JV flow, kit (§7) | `/franchise` | `src/app/franchise/page.tsx` |
 | Sectors: 6 sectors with strategy pop-ups (§8) | `/sectors` | `src/app/sectors/page.tsx` |
