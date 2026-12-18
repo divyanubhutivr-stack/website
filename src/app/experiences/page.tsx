@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Armchair, BookOpenCheck, CalendarSync, Library, Sparkles, Ticket } from "lucide-react";
 import { CenterLocator } from "@/components/CenterLocator";
-import { ShowCard, Testimonials } from "@/components/blocks";
+import { CentrePhotoGallery, ProductShowcase, ShowCard, Testimonials, UpcomingList } from "@/components/blocks";
+import { VideoGallery } from "@/components/VideoGallery";
 import { LeadForm } from "@/components/LeadForm";
 import { baseContactFields } from "@/lib/fields";
-import { PageHero, SectionHead, Tbd } from "@/components/ui";
+import { Ornament, PageHero, SectionHead } from "@/components/ui";
 import { shows, visitorTestimonials } from "@/content/catalog";
 
 export const metadata: Metadata = {
@@ -35,8 +36,20 @@ export default function ExperiencesPage() {
         <Link href="#shows" className="btn-ghost text-white">See the shows</Link>
       </PageHero>
 
+      {/* Product showcase (brief §3) */}
+      <section id="products" className="wrap scroll-mt-24 py-24">
+        <SectionHead center eyebrow="Designed & delivered in-house" title="VR setups, VR domes and 3D rooms" lede="Divyanubhuti designs, builds and delivers every immersive setup itself. Here is how each one looks in real life." />
+        <Ornament className="mt-6" />
+        <div className="mt-12"><ProductShowcase /></div>
+        <div className="mt-16">
+          <h3 className="text-center text-2xl font-semibold text-plum-700">Demonstration videos</h3>
+          <div className="mt-6"><VideoGallery kind="demo" /></div>
+        </div>
+      </section>
+
       {/* VR Experience Centres */}
-      <section id="vr-centers" className="wrap scroll-mt-24 py-24">
+      <section id="vr-centers" className="scroll-mt-24 bg-sand py-24">
+        <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHead eyebrow="Priority 01 · VR Experience Centres" title="A pilgrimage in a few minutes" lede="Our flagship format. Personal, motion-assisted VR journeys at forts, temples, malls and tourist spots." />
@@ -59,14 +72,19 @@ export default function ExperiencesPage() {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* Shows */}
-      <section id="shows" className="scroll-mt-24 bg-sand py-24">
+      <section id="shows" className="scroll-mt-24 py-24">
         <div className="wrap">
-          <SectionHead eyebrow="Flagship & most popular" title="Places people have never seen with their own eyes" lede="A few of the shows from our 40+ library. Screening line-ups vary by centre and season." />
+          <SectionHead eyebrow="Signature darshans" title="Places people have never seen with their own eyes" lede="Underwater Dwarka, Kailash Mansarovar, Ramsetu and Govardhan Leela Darshan lead our 40+ show library. Screening line-ups vary by centre and season." />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {shows.map((s) => <ShowCard key={s.slug} show={s} />)}
+            {shows.filter((s) => s.signature).map((s) => <ShowCard key={s.slug} show={s} />)}
+          </div>
+          <h3 className="mt-16 text-2xl font-semibold text-plum-700">More from the library</h3>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {shows.filter((s) => !s.signature).map((s) => <ShowCard key={s.slug} show={s} />)}
             <div className="flex aspect-[4/5] flex-col justify-between rounded-3xl border-2 border-dashed border-plum-200 p-6">
               <Sparkles className="text-saffron-500" />
               <div>
@@ -80,16 +98,25 @@ export default function ExperiencesPage() {
 
       {/* Locator */}
       <section id="locator" className="wrap scroll-mt-24 py-24">
-        <SectionHead eyebrow="Center locator" title="Find your nearest centre" lede="Choose your state and city to see centre details, what's screening and directions." />
+        <SectionHead eyebrow="Center locator" title="Find your nearest centre" lede="Choose your state and city to see where Divyanubhuti centres are located." />
         <div className="mt-10"><CenterLocator /></div>
+        <div className="mt-20">
+          <h3 className="text-2xl font-semibold text-plum-700">Inside our centres</h3>
+          <p className="mt-2 text-ink/60">Real photographs from Divyanubhuti Experience Centres.</p>
+          <div className="mt-6"><CentrePhotoGallery /></div>
+        </div>
       </section>
 
       {/* Reviews */}
       <section id="reviews" className="scroll-mt-24 bg-plum-50/60 py-24">
         <div className="wrap">
           <SectionHead eyebrow="Voices of devotion & wonder" title="What visitors say after the headset comes off" />
-          <div className="mt-10"><Testimonials items={visitorTestimonials} kind="visitor" /></div>
-          <p className="mt-6 text-sm text-ink/55">Short vertical video reactions recorded at live centres can be embedded here. <Tbd>Video reactions</Tbd></p>
+          <h3 className="mt-10 text-xl font-semibold text-plum-700">Watch visitors experience it</h3>
+          <div className="mt-5"><VideoGallery kind="experience" /></div>
+          <h3 className="mt-12 text-xl font-semibold text-plum-700">Video testimonials</h3>
+          <div className="mt-5"><VideoGallery kind="testimonial" /></div>
+          <h3 className="mt-12 text-xl font-semibold text-plum-700">Visitor reviews</h3>
+          <div className="mt-5"><Testimonials items={visitorTestimonials} kind="visitor" /></div>
         </div>
       </section>
 
@@ -126,6 +153,14 @@ export default function ExperiencesPage() {
               <div key={i} className={`aspect-square rounded-2xl bg-gradient-to-br ${g} ${i % 2 ? "translate-y-6" : ""} opacity-90`} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Upcoming (brief §11) */}
+      <section id="upcoming" className="scroll-mt-24 bg-sand py-24">
+        <div className="wrap">
+          <SectionHead eyebrow="Coming next" title="Upcoming projects & new content" lede="What's in the pipeline for visitors and partners." />
+          <div className="mt-10"><UpcomingList /></div>
         </div>
       </section>
 

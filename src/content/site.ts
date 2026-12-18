@@ -43,14 +43,19 @@ export const site = {
 };
 
 export const nav = [
+  { href: "/about", label: "About" },
   { href: "/experiences", label: "Experiences" },
-  { href: "/franchise", label: "Franchise & B2B" },
+  { href: "/franchise", label: "Franchise" },
   { href: "/sectors", label: "Sectors" },
-  { href: "/service-center", label: "VR Service" },
+  { href: "/start-a-centre", label: "Start a Centre" },
 ];
 
 export const navMore = [
-  { href: "/guidelines", label: "Guidelines & SOPs" },
+  { href: "/collaboration", label: "Collaboration & Tenders" },
+  { href: "/distribution", label: "Distribution Ship" },
+  { href: "/service-center", label: "VR Service Centers" },
+  { href: "/policies", label: "SOPs, Policies & Agreements" },
+  { href: "/guidelines", label: "Centre Guidelines" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact Us" },
 ];

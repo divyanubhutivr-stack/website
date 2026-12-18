@@ -3,6 +3,8 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "@fontsource-variable/inter";
+import "@fontsource/eczar/600.css";
+import "@fontsource/eczar/700.css";
 import "./globals.css";
 import { AlertBar, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";

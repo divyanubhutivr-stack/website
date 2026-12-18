@@ -5,7 +5,7 @@ import { PageHero, SectionHead, Tbd } from "@/components/ui";
 import { tiers } from "@/content/catalog";
 
 export const metadata: Metadata = {
-  title: "Guidelines & SOPs",
+  title: "Centre Guidelines",
   description: "Location eligibility, hygiene & safety SOPs and brand compliance standards for Divyanubhuti centres.",
 };
 
@@ -37,7 +37,7 @@ const compliance = [
 export default function GuidelinesPage() {
   return (
     <>
-      <PageHero eyebrow="Guidelines & SOPs" title="One standard, every centre." lede="The official standards for partners and property owners, so every visitor gets the same quality, safety and respect." />
+      <PageHero eyebrow="Centre guidelines" title="One standard, every centre." lede="The official standards for partners and property owners, so every visitor gets the same quality, safety and respect." />
 
       <section className="wrap grid gap-12 py-24 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
@@ -98,7 +98,10 @@ export default function GuidelinesPage() {
             <ul className="mt-6 space-y-4">
               {compliance.map((h) => <li key={h} className="flex gap-3 text-ink/75"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron-500" />{h}</li>)}
             </ul>
-            <Link href="/franchise#apply" className="btn-primary mt-8">Check if your location qualifies</Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/start-a-centre" className="btn-primary">How to start a centre</Link>
+              <Link href="/policies" className="btn-outline">SOPs, policies & agreements</Link>
+            </div>
           </div>
         </div>
       </section>

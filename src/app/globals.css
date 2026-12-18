@@ -32,6 +32,22 @@
   .tbd { @apply inline-flex items-center gap-1 rounded-md border border-dashed border-saffron-400 bg-saffron-50 px-1.5 py-0.5 text-[0.85em] font-medium text-saffron-700; }
 }
 
+/* Pop-up animation: bottom sheet on phones, scale-in from sm up */
+dialog.modal[open] { animation: modal-up .38s cubic-bezier(.2,.8,.2,1); }
+dialog.modal[open]::backdrop { animation: fade-in .3s ease-out; }
+@media (min-width: 640px) { dialog.modal[open] { animation: modal-in .32s cubic-bezier(.2,.8,.2,1); } }
+@keyframes modal-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Temple-border strip: a repeating arch-and-dot motif used as a heritage divider */
+.temple-border {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 Q7 0 14 14 Q21 0 28 14' fill='none' stroke='%23E8B04A' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='12' r='1.6' fill='%23EC6223'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }

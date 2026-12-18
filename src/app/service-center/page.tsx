@@ -6,7 +6,7 @@ import { PageHero, SectionHead, Val } from "@/components/ui";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Meta VR Care — Technical Service Center",
+  title: "VR Service Centers — Meta VR Care",
   description: "In-house Meta Quest repair, diagnostics and AMC for franchise partners, businesses and individual VR owners. Book a service request online.",
 };
 
@@ -21,7 +21,7 @@ export default function ServicePage() {
   return (
     <>
       <PageHero
-        eyebrow="Technical Service Center · Meta VR Care"
+        eyebrow="Divyanubhuti VR Service Centers · Meta VR Care"
         title="Our own VR repair lab. Less downtime."
         lede="Divyanubhuti runs a dedicated in-house service center for Meta VR hardware — for our franchise partners, and for arcades, institutions and individual owners."
       >

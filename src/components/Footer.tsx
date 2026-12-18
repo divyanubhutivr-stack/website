@@ -13,7 +13,7 @@ export function Footer() {
         <div className="col-span-2 md:col-span-4">
           <div className="inline-flex items-center gap-3 rounded-2xl bg-white px-4 py-3">
             <Image src="/brand/logo-mark.png" alt="" width={48} height={36} />
-            <span className="font-display text-lg font-bold"><span className="text-plum-500">Divy</span><span className="text-saffron-500">anubhuti</span></span>
+            <span className="font-brand text-lg font-bold"><span className="text-plum-500">Divy</span><span className="text-saffron-500">anubhuti</span></span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             A spiritual & heritage visualization company. Holy places and ancient stories, brought to life in VR, immersive domes and 3D projection.

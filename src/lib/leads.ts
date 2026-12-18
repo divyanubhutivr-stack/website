@@ -7,6 +7,7 @@ export const LEAD_CATEGORIES = {
   tender: { label: "Project / tender inquiry", team: "Enterprise Projects", env: "LEADS_EMAIL_ENTERPRISE", prefix: "PT" },
   jv: { label: "Joint venture (5+ locations)", team: "Strategic JV Desk", env: "LEADS_EMAIL_JV", prefix: "JV" },
   location: { label: "Location partner proposal", team: "Expansion & Real Estate", env: "LEADS_EMAIL_EXPANSION", prefix: "LP" },
+  distribution: { label: "Distribution ship application", team: "Franchise Sales", env: "LEADS_EMAIL_FRANCHISE", prefix: "DS" },
   sector: { label: "Sector collaboration", team: "Enterprise BD", env: "LEADS_EMAIL_BD", prefix: "SC" },
   service: { label: "Technical service request", team: "Technical Service Center", env: "LEADS_EMAIL_SERVICE", prefix: "SR" },
   careers: { label: "Job application", team: "HR", env: "LEADS_EMAIL_HR", prefix: "CA" },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Clock, Film, MapPin, Navigation, Phone, Search } from "lucide-react";
+import { ChevronDown, Clock, Film, Map, MapPin, Search } from "lucide-react";
 import { centers, states } from "@/content/centers";
 import { Tbd } from "./ui";
 
@@ -76,13 +76,9 @@ export function CenterLocator() {
                 <li className="flex gap-2.5"><Film size={15} className="mt-0.5 shrink-0 text-plum-400" />{c.shows?.join(", ") ?? <Tbd>Now screening</Tbd>}</li>
                 <li className="flex gap-2.5"><Clock size={15} className="mt-0.5 shrink-0 text-plum-400" />{c.hours ?? <Tbd>Hours</Tbd>}</li>
               </ul>
-              <div className="mt-auto flex gap-2 pt-5">
-                {c.phone ? (
-                  <a href={`tel:${c.phone}`} className="btn-outline flex-1 !px-3 !py-2"><Phone size={14} /> Call</a>
-                ) : (
-                  <span className="btn-outline flex-1 cursor-not-allowed !px-3 !py-2 opacity-50" title="Phone number to be added"><Phone size={14} /> Call</span>
-                )}
-                <a href={maps} target="_blank" rel="noopener noreferrer" className="btn-plum flex-1 !px-3 !py-2"><Navigation size={14} /> Directions</a>
+              {/* Information only: no calling or booking links per centre at this stage (brief §4). */}
+              <div className="mt-auto pt-5">
+                <a href={maps} target="_blank" rel="noopener noreferrer" className="btn-outline w-full !px-3 !py-2"><Map size={14} /> View on map</a>
               </div>
             </article>
           );

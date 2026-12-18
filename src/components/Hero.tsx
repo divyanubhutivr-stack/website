@@ -1,8 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Landmark, Sparkles, Glasses } from "lucide-react";
+import { offerings } from "@/content/catalog";
 import { site } from "@/content/site";
+import { Icon } from "./Icon";
 
-const orbit = ["VR Headsets", "Immersive Domes", "3D Rooms", "Projection Mapping", "Experience Centres", "Multi-Projection Sites"];
+const themes = [
+  { label: "Spirituality", icon: Sparkles },
+  { label: "Heritage", icon: Landmark },
+  { label: "3D & Immersive Tech", icon: Glasses },
+];
+
 
 /** Full-viewport hero. Plays the 3D brand animation when `site.hero.video` is set; otherwise an animated brand composition. */
 export function Hero() {
@@ -27,60 +34,56 @@ export function Hero() {
             <div className="absolute inset-[12%] rounded-full border border-white/10" />
             <div className="absolute inset-[24%] rounded-full border border-saffron-400/25" />
             <div className="absolute inset-[36%] rounded-full border border-white/10" />
-            <div className="absolute inset-0 hidden animate-slow-spin [animation-duration:90s] lg:block">
-              {orbit.map((o, i) => {
-                const a = (i / orbit.length) * Math.PI * 2;
-                return (
-                  <span
-                    key={o}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white/60 backdrop-blur"
-                    style={{ left: `${(50 + 38 * Math.cos(a)).toFixed(2)}%`, top: `${(50 + 38 * Math.sin(a)).toFixed(2)}%` }}
-                  >
-                    {o}
-                  </span>
-                );
-              })}
-            </div>
-            <div className="absolute left-1/2 top-1/2 hidden w-[30%] -translate-x-1/2 -translate-y-1/2 animate-float lg:block">
-              <div className="absolute inset-[-30%] rounded-full bg-saffron-500/30 blur-3xl" />
-              <div className="relative rounded-[28%] bg-white p-[12%] shadow-[0_30px_80px_-20px_rgba(236,98,35,0.6)]">
-                <Image src="/brand/logo-mark.png" alt="" width={400} height={302} priority className="h-auto w-full" />
-              </div>
-            </div>
           </div>
           <div className="grain absolute inset-0 opacity-[0.06]" />
         </div>
       )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-plum-900 via-plum-900/80 to-transparent" aria-hidden />
 
-      <div className="wrap py-20">
+      <div className="wrap grid items-center gap-8 py-10 sm:gap-10 sm:py-20 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="max-w-2xl">
-          <p className="eyebrow !text-saffron-400">Spiritual & Heritage Re-conservation</p>
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+          <ul className="flex flex-wrap gap-2" aria-label="What we stand for">
+            {themes.map((t) => (
+              <li key={t.label} className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/40 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-300 backdrop-blur">
+                <t.icon size={13} /> {t.label}
+              </li>
+            ))}
+          </ul>
+          <h1 className="mt-5 text-[2rem] font-bold leading-[1.1] sm:mt-6 sm:text-5xl lg:text-[3.5rem]">
             Turning imagination into reality — <span className="text-saffron-400">experiencing spiritual & historical heritage</span> like never before
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+          <p className="mt-6 hidden max-w-xl text-lg leading-relaxed text-white/75 sm:block">
             Pioneering a revolution in the experience industry through Virtual Reality, Immersive Domes and 3D Projection Visualization — bringing India&apos;s and the world&apos;s untold stories to life.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <Link href="/experiences" className="btn-primary !px-7 !py-3.5">Explore Our Experiences</Link>
             <Link href="/franchise" className="btn-ghost !px-7 !py-3.5 text-white">Partner & Franchise With Us</Link>
           </div>
-          <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-8">
-            {[
-              [`${site.stats.centres}`, "Centres live"],
-              [`${site.stats.states}`, "States"],
-              [site.stats.showLibrary, "Original shows"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
-                <dd className="font-display text-3xl font-bold sm:text-4xl">{n}</dd>
-                <dd className="mt-1 text-xs uppercase tracking-wider text-white/55">{l}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
+
+        {/* The four core offerings, recognisable on landing (brief §1) */}
+        <ul className="grid grid-cols-2 gap-3" aria-label="Our offerings">
+          {offerings.map((o, i) => (
+            <li key={o.id}>
+              <Link
+                href={o.href}
+                className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-saffron-400/60 hover:bg-white/10 sm:p-5 [animation:modal-in_.6s_ease-out_both]"
+                style={{ animationDelay: `${150 + i * 90}ms` }}
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-saffron-500 text-white transition group-hover:scale-110"><Icon name={o.icon} /></span>
+                <span className="mt-4 font-display text-lg font-semibold leading-tight sm:text-xl">{o.title}</span>
+                <span className="mt-1 text-xs leading-snug text-white/60 sm:text-sm">{o.body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
+      <div className="temple-border absolute inset-x-0 bottom-0 opacity-60" aria-hidden />
+      {!site.hero.video && (
+        <span className="absolute bottom-5 right-4 rounded-md border border-dashed border-white/30 px-2 py-0.5 text-[10px] text-white/50" title="Placeholder — to be supplied before launch">
+          [Hero showcase video with VFX & motion graphics]
+        </span>
+      )}
     </section>
   );
 }

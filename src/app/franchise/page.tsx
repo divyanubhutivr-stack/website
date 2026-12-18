@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Mail, Phone, ShieldCheck, Wrench, RefreshCw, Headset } from "lucide-react";
+import { ArrowRight, Mail, Phone, ScrollText, ShieldCheck, Wrench, RefreshCw, Headset } from "lucide-react";
 import { LogoWall, Testimonials } from "@/components/blocks";
 import { PartnerForms } from "@/components/PartnerForms";
 import { RoiCalculator } from "@/components/RoiCalculator";
-import { PageHero, SectionHead, Val } from "@/components/ui";
-import { franchiseKit, partnerTestimonials, partnershipModels, tiers } from "@/content/catalog";
+import { FlowSteps } from "@/components/FlowSteps";
+import { Icon } from "@/components/Icon";
+import { TierCards } from "@/components/TierCards";
+import { Ornament, PageHero, SectionHead, Val } from "@/components/ui";
+import { franchiseKit, jvSteps, partnerTestimonials, partnershipModels, startSteps } from "@/content/catalog";
 import { site } from "@/content/site";
-import { inr } from "@/lib/leads";
 
 export const metadata: Metadata = {
   title: "Franchise & B2B Partnerships",
   description: "Open a Divyanubhuti VR Experience Centre from ₹2 Lakh. Franchise tiers, turnkey kit, ROI calculator, joint ventures, location partnerships and project tenders.",
 };
 
-const path = ["Find a busy place", "Get permission", "Pick your model", "Get kit & training", "Centre goes live"];
 
 export default function FranchisePage() {
   return (
@@ -36,39 +37,25 @@ export default function FranchisePage() {
       {/* Tiers */}
       <section id="models" className="wrap scroll-mt-24 py-24">
         <SectionHead center eyebrow="VR centre franchise" title="Three transparent investment tiers" lede="Choose the package that fits your venue. Every tier includes the complete franchise kit." />
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {tiers.map((t) => (
-            <article key={t.id} className={`relative flex flex-col rounded-[2rem] p-8 ${t.highlight ? "bg-plum-700 text-white shadow-2xl lg:-my-4 lg:py-12" : "card"}`}>
-              {t.highlight && <span className="absolute -top-3 left-8 rounded-full bg-saffron-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Most chosen</span>}
-              <p className={`text-sm font-semibold uppercase tracking-wider ${t.highlight ? "text-saffron-400" : "text-saffron-600"}`}>{t.name}</p>
-              <p className="mt-3 font-display text-5xl font-bold">{inr(t.price)}</p>
-              <p className={`text-sm ${t.highlight ? "text-white/60" : "text-ink/50"}`}>Total investment</p>
-              <div className={`mt-7 grid grid-cols-2 gap-3 rounded-2xl p-4 ${t.highlight ? "bg-white/10" : "bg-plum-50"}`}>
-                <div><p className="font-display text-3xl font-bold">{t.headsets}</p><p className={`text-xs ${t.highlight ? "text-white/60" : "text-ink/55"}`}>Meta VR headsets</p></div>
-                <div><p className="font-display text-3xl font-bold">{t.chairs}</p><p className={`text-xs ${t.highlight ? "text-white/60" : "text-ink/55"}`}>360° moving chairs</p></div>
-              </div>
-              <p className={`mt-6 text-sm leading-relaxed ${t.highlight ? "text-white/75" : "text-ink/65"}`}><b className={t.highlight ? "text-white" : "text-plum-700"}>Ideal for:</b> {t.fit}</p>
-              <ul className={`mt-6 space-y-2 text-sm ${t.highlight ? "text-white/80" : "text-ink/70"}`}>
-                {[`${t.chairs} visitors watch at once`, "Complete franchise kit", "2 years free VR service", "Ready-to-run shows"].map((x) => (
-                  <li key={x} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-saffron-500" />{x}</li>
-                ))}
-              </ul>
-              <Link href="#apply-franchise" className={`mt-auto pt-8 ${t.highlight ? "" : ""}`}>
-                <span className={`${t.highlight ? "btn-primary" : "btn-outline"} w-full`}>Apply for {t.name}</span>
-              </Link>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-sm text-ink/55">A transparent, nominal royalty applies to support continuous content updates, software licensing and brand marketing.</p>
+        <TierCards />
+        <p className="mt-8 text-center text-sm text-ink/55">Tap any plan to see its complete deliverables. A transparent, nominal royalty applies to support continuous content updates, software licensing and brand marketing.</p>
 
-        <ol className="mx-auto mt-16 grid max-w-4xl gap-3 sm:grid-cols-5">
-          {path.map((p, i) => (
-            <li key={p} className="relative flex items-center gap-4 rounded-2xl bg-sand px-5 py-3 sm:block sm:p-4 sm:text-center">
-              <span className="font-display text-2xl font-bold text-saffron-500">{i + 1}</span>
-              <p className="text-sm font-medium text-plum-700 sm:mt-1">{p}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mx-auto mt-16 max-w-5xl">
+          <Ornament />
+          <h3 className="mt-4 text-center text-2xl font-semibold text-plum-700">From enquiry to launch</h3>
+          <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {startSteps.slice(0, 8).map((p, i) => (
+              <li key={p.title} className="flex items-center gap-3 rounded-2xl bg-sand px-4 py-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-saffron-600"><Icon name={p.icon} size={18} /></span>
+                <span className="text-sm font-medium leading-snug text-plum-700"><span className="text-saffron-600">{i + 1}.</span> {p.title}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-col items-center gap-3 text-center">
+            <Link href="/start-a-centre" className="btn-plum">Full step-by-step guide <ArrowRight size={16} /></Link>
+            <p className="flex items-center gap-2 text-sm text-ink/60"><ScrollText size={15} className="text-saffron-500" />Every centre must follow Divyanubhuti&apos;s designing, operating and content-running SOPs. <Link href="/policies" className="font-semibold text-saffron-600 hover:underline">Read the SOPs</Link></p>
+          </div>
+        </div>
       </section>
 
       {/* Kit */}
@@ -78,8 +65,11 @@ export default function FranchisePage() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-[2rem] bg-plum-100 sm:grid-cols-2 lg:grid-cols-3">
             {franchiseKit.map((k, i) => (
               <div key={k.title} className="bg-white p-7">
-                <p className="font-display text-sm font-bold text-saffron-500">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-lg font-semibold text-plum-700">{k.title}</h3>
+                <div className="flex items-center justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-saffron-50 text-saffron-600"><Icon name={k.icon} /></span>
+                  <span className="font-display text-sm font-bold text-plum-200">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-plum-700">{k.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/65">{k.body}</p>
               </div>
             ))}
@@ -114,17 +104,24 @@ export default function FranchisePage() {
       {/* Other models */}
       <section className="bg-plum-800 py-24 text-white">
         <div className="wrap">
-          <SectionHead dark eyebrow="Beyond franchise" title="Projects, joint ventures & location partners" />
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <SectionHead dark eyebrow="Beyond franchise" title="Projects, joint ventures, location partners & distribution" />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {partnershipModels.map((m) => (
               <article key={m.id} className="flex flex-col rounded-3xl border border-white/10 bg-white/5 p-7">
-                <h3 className="text-xl font-semibold">{m.title}</h3>
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-saffron-500 text-white"><Icon name={m.icon} /></span>
+                <h3 className="mt-5 text-xl font-semibold">{m.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">{m.body}</p>
                 {"rule" in m && <p className="mt-4 rounded-xl bg-saffron-500/15 px-3 py-2 text-sm font-medium text-saffron-200">{m.rule}</p>}
                 <p className="mt-6 text-xs text-white/45">Routes to: {m.team}</p>
-                <Link href={`#apply-${m.category}`} className="btn-primary mt-4 self-start">{m.cta}</Link>
+                <Link href={m.href} className="btn-primary mt-4 self-start">{m.cta}</Link>
               </article>
             ))}
+          </div>
+
+          <div id="how-jv-works" className="mt-20 scroll-mt-24">
+            <SectionHead dark eyebrow="Joint ventures" title="How a joint venture works" lede="Five steps from commitment to shared revenue. Joint ventures need 5 or more locations committed together." />
+            <div className="mt-10"><FlowSteps steps={jvSteps} dark /></div>
+            <Link href="#apply-jv" className="btn-primary mt-8">Apply for a joint venture</Link>
           </div>
         </div>
       </section>

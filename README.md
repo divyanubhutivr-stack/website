@@ -3,8 +3,8 @@
 Production codebase for **www.divyanubhuti.tech**, built from the *Complete Website Redesign & Development Blueprint* (PRD) and the company decks.
 
 - **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · lucide-react icons
-- **Fonts:** Poppins (headings, matches the logo) + Inter (body), self-hosted via `@fontsource`. No Google Fonts calls.
-- **Pages:** 8 static pages, plus one API route for all forms.
+- **Fonts:** Eczar (heritage headings), Poppins (wordmark, matches the logo) + Inter (body), self-hosted via `@fontsource`. No Google Fonts calls.
+- **Pages:** 13 static pages, plus one API route for all forms.
 
 ## Quick start
 
@@ -19,16 +19,22 @@ Deploy to Vercel (recommended) or any Node host. Add the variables from `.env.ex
 
 ## Sitemap → files
 
-| PRD page | Route | File |
+Built from the PRD, then reworked to follow the **Website Improvement & Redesign Brief** (§ numbers below refer to it).
+
+| Page | Route | File |
 |---|---|---|
-| 1. Home | `/` | `src/app/page.tsx` |
-| 2. Products & Experiences + Centre Locator | `/experiences` | `src/app/experiences/page.tsx` |
-| 3. B2B & Franchise (tiers, kit, ROI, JV, tenders, location partners) | `/franchise` | `src/app/franchise/page.tsx` |
-| 4. Sector-wise solutions | `/sectors` | `src/app/sectors/page.tsx` |
-| 5. Guidelines & SOPs | `/guidelines` | `src/app/guidelines/page.tsx` |
-| 6. Technical Service Center (Meta VR Care) | `/service-center` | `src/app/service-center/page.tsx` |
-| 7. Careers | `/careers` | `src/app/careers/page.tsx` |
-| 8. Contact | `/contact` | `src/app/contact/page.tsx` |
+| Home: short summary + pathways (§11) | `/` | `src/app/page.tsx` |
+| About: Vision, Goal, Mission, Journey (§5) | `/about` | `src/app/about/page.tsx` |
+| Experiences: product walkthroughs, signature darshans, centre locations, videos, upcoming (§2–4, §11) | `/experiences` | `src/app/experiences/page.tsx` |
+| Franchise: plan pop-ups, JV flow, kit (§7) | `/franchise` | `src/app/franchise/page.tsx` |
+| Sectors: 6 sectors with strategy pop-ups (§8) | `/sectors` | `src/app/sectors/page.tsx` |
+| How to start a centre (§9) | `/start-a-centre` | `src/app/start-a-centre/page.tsx` |
+| Collaboration — content, project & tender (§11) | `/collaboration` | `src/app/collaboration/page.tsx` |
+| Distribution ship (§11) | `/distribution` | `src/app/distribution/page.tsx` |
+| SOPs, policies & agreement basics (§10) | `/policies` | `src/app/policies/page.tsx` |
+| VR Service Centers (§11) | `/service-center` | `src/app/service-center/page.tsx` |
+| Centre guidelines | `/guidelines` | `src/app/guidelines/page.tsx` |
+| Careers · Contact | `/careers` · `/contact` | `src/app/careers`, `src/app/contact` |
 
 Deep links that work: `/experiences?state=Gujarat#locator`, `/franchise#apply-jv` (also `#apply-franchise`, `#apply-tender`, `#apply-location`).
 
@@ -40,7 +46,7 @@ All copy and data live in `src/content/` and are typed:
 |---|---|
 | `site.ts` | Phone, email, address, map embed, social links, hero video, stats, nav, **live alerts** (notification bell + top bar) |
 | `centers.ts` | All 32 centres: name, city, state, coordinates, address, hours, phone, now-screening |
-| `catalog.ts` | Shows, product pillars, franchise tiers, kit, JV/tender/location models, 8 sectors, client logos, testimonials, ROI defaults |
+| `catalog.ts` | Shows (`signature`, `image` for 3D renders), products (`image`, `video`, walkthrough), franchise tiers (`space`), kit, partnership models, JV steps, start-a-centre steps (`time`), the 6 sectors with their pop-up guides (`image`), clients (`logo`), centre photos, videos, upcoming projects, vision/goal/mission/journey, ROI defaults |
 
 **Placeholders:** any value left as `null` (or an empty testimonial list) shows on the site as an orange dashed **[placeholder]** tag. Nothing unconfirmed is presented as real. Search the live site for orange tags before launch.
 
@@ -59,6 +65,7 @@ Every form posts to `POST /api/leads` (`src/app/api/leads/route.ts`) with a hidd
 | `jv` | Strategic JV Desk (enforces 5+ locations) | `LEADS_EMAIL_JV` | JV |
 | `location` | Expansion & Real Estate | `LEADS_EMAIL_EXPANSION` | LP |
 | `sector` | Enterprise BD (sector pre-tagged) | `LEADS_EMAIL_BD` | SC |
+| `distribution` | Franchise Sales | `LEADS_EMAIL_FRANCHISE` | DS |
 | `custom_film` | Content Studio | `LEADS_EMAIL_BD` | CF |
 | `service` | Technical Service Center (Service Request ID) | `LEADS_EMAIL_SERVICE` | SR |
 | `careers` | HR (résumé attached, PDF/DOC/DOCX ≤ 4 MB) | `LEADS_EMAIL_HR` | CA |
@@ -73,20 +80,30 @@ The route validates input, has a honeypot for spam bots, and returns a reference
 
 ## Before launch: checklist
 
-**Content the client must supply**
+**Content the client must supply** (each shows as an orange [placeholder] until filled)
 - [ ] Phone, B2B phone, WhatsApp, emails, HQ address, Google Maps embed → `site.ts`
 - [ ] Instagram / YouTube / LinkedIn / Facebook URLs → `site.ts`
-- [ ] Hero 3D animation (`/public/media/hero.mp4`, ideally < 8 MB, H.264, plus a poster JPG) → `site.hero`
-- [ ] Per-centre address, landmark, hours, phone and now-screening shows → `centers.ts`
+- [ ] Hero showcase video with VFX & motion graphics (`/public/media/hero.mp4`, < 8 MB, H.264, plus poster) → `site.hero` (§1)
+- [ ] 3D renders for Underwater Dwarka, Kailash Mansarovar, Ramsetu, Govardhan Leela → `image` on each show (§2)
+- [ ] Real photographs of centres → `centrePhotos` (§2)
+- [ ] Visitor experience videos and video testimonials (YouTube links or mp4) → `videos` (§2)
+- [ ] Photo + demo video of the VR setup, Dome and 3D Room → `productPillars[].image / video` (§3)
+- [ ] Sector photos (temple, station, mall, snow park…) → `sectors[].image` (§8)
+- [ ] Official client logos (with written permission) in `/public/clients/` → `clients[].logo` (§6)
+- [ ] Vision / Goal / Mission wording from the earlier company PDF → `foundation` in `catalog.ts` (§5; current text is drafted from the decks)
+- [ ] Approval and setup durations per step → `startSteps[].time` (§9)
+- [ ] Agreement specifics: royalty %, term, territory, renewal & exit; brand book → `src/app/policies/page.tsx` (§10)
+- [ ] Distribution ship terms: region & exclusivity, investment, commission, targets → `src/app/distribution/page.tsx` (§11)
+- [ ] Upcoming launch timelines → `upcoming` (§11)
+- [ ] Floor area for Growth & Scale plans → `tiers[].space`; infrastructure specs → `guidelines/page.tsx`
+- [ ] Per-centre address and now-screening shows → `centers.ts` (centres are information-only: no call/booking links, §4)
 - [ ] Confirm the **Dugarmata** location (pin currently placed at Dongargarh, Chhattisgarh)
-- [ ] Client logo files (SVG/PNG) in `/public/clients/`, then set `logo` in `clients` → `catalog.ts`. Get written permission to use government and brand logos
-- [ ] Show stills / dome & room photos → `image` on each show; gallery sections
 - [ ] **Real, consented** visitor and partner testimonials → `visitorTestimonials`, `partnerTestimonials`
 - [ ] Actual royalty %, typical running costs and show length for the ROI calculator → `roiDefaults`
-- [ ] Guidelines specs: floor area per tier, ceiling height, power load, internet, HVAC; visitor age/health policy → `guidelines/page.tsx`
 
 **Content decisions**
 - PRD was followed over the decks: 3 tiers (₹2L / ₹3L / ₹5L), 40+ shows, Domes and 3D Rooms.
+- Sectors follow the brief: 6 categories (Hotels and Beaches removed; Snow Cities added; Food & Malls at ₹6.8L+).
 - Brand is spelled **Divyanubhuti** (as in the logo). The PRD uses "Divya Anubhuti".
 - Sector revenue figures (₹10L+/mo tourism, ₹6–8L/mo F&B) are shown as *indicative*, with a disclaimer. Keep supporting data on file.
 

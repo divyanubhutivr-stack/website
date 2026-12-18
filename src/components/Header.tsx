@@ -120,10 +120,10 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-40 border-b transition-all ${scrolled ? "border-plum-100 bg-cream/90 backdrop-blur-md" : "border-transparent bg-cream"}`}>
-      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+      <div className="wrap flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Divyanubhuti home">
           <Image src="/brand/logo-mark.png" alt="" width={52} height={39} priority />
-          <span className="font-display text-xl font-bold tracking-tight">
+          <span className="font-brand text-xl font-bold tracking-tight">
             <span className="text-plum-500">Divy</span>
             <span className="text-saffron-500">anubhuti</span>
           </span>
@@ -134,7 +134,7 @@ export function Header() {
             <Link
               key={n.href}
               href={n.href}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${isActive(n.href) ? "bg-plum-50 text-plum-600" : "text-ink/70 hover:text-plum-600"}`}
+              className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition ${isActive(n.href) ? "bg-plum-50 text-plum-600" : "text-ink/70 hover:text-plum-600"}`}
             >
               {n.label}
             </Link>
@@ -144,13 +144,13 @@ export function Header() {
               onClick={() => setMore((m) => !m)}
               onMouseEnter={() => setMore(true)}
               aria-expanded={more}
-              className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition ${navMore.some((n) => isActive(n.href)) ? "bg-plum-50 text-plum-600" : "text-ink/70 hover:text-plum-600"}`}
+              className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${navMore.some((n) => isActive(n.href)) ? "bg-plum-50 text-plum-600" : "text-ink/70 hover:text-plum-600"}`}
             >
               More <ChevronDown size={15} className={`transition ${more ? "rotate-180" : ""}`} />
             </button>
             {more && (
               <div className="absolute left-0 top-full pt-2">
-                <div className="w-52 overflow-hidden rounded-2xl border border-plum-100 bg-white py-2 shadow-xl">
+                <div className="w-64 overflow-hidden rounded-2xl border border-plum-100 bg-white py-2 shadow-xl">
                   {navMore.map((n) => (
                     <Link key={n.href} href={n.href} className="block px-4 py-2.5 text-sm text-ink/80 hover:bg-cream hover:text-plum-600">
                       {n.label}
@@ -164,7 +164,7 @@ export function Header() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <NotificationBell />
-          <Link href="/franchise" className="btn-primary hidden !py-2.5 sm:inline-flex">
+          <Link href="/franchise" className="btn-primary hidden !py-2.5 sm:inline-flex lg:hidden xl:inline-flex">
             Partner With Us
           </Link>
           <button className="grid h-10 w-10 place-items-center rounded-full text-plum-600 hover:bg-plum-50 lg:hidden" onClick={() => setMobile((m) => !m)} aria-label="Menu" aria-expanded={mobile}>

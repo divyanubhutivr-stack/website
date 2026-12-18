@@ -86,3 +86,38 @@ export function EmptyTestimonials({ kind }: { kind: "visitor" | "partner" }) {
     </div>
   );
 }
+
+/** Heritage divider: a small lotus between two gold rules. */
+export function Ornament({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden>
+      <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-400" />
+      <svg width="34" height="20" viewBox="0 0 34 20" className="text-gold-400">
+        <path d="M17 2c3 4 3 9 0 14-3-5-3-10 0-14Z" fill="currentColor" />
+        <path d="M17 16c-3-4-8-6-13-5 2 4 7 6 13 5Zm0 0c3-4 8-6 13-5-2 4-7 6-13 5Z" fill="currentColor" opacity=".7" />
+        <circle cx="17" cy="18.5" r="1.3" fill="#EC6223" />
+      </svg>
+      <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-400" />
+    </div>
+  );
+}
+
+/** Photo / render slot: shows the image when supplied, otherwise a labelled placeholder on the given gradient. */
+export function MediaSlot({ src, alt, label, theme = "from-plum-700 via-plum-500 to-saffron-500", className = "", children }: { src?: string | null; alt: string; label: string; theme?: string; className?: string; children?: ReactNode }) {
+  return (
+    <div className={`relative overflow-hidden bg-gradient-to-br ${theme} ${className}`}>
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      ) : (
+        <>
+          <div className="mandala absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-70" aria-hidden />
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur" title="Placeholder — to be supplied before launch">
+            [{label}]
+          </span>
+        </>
+      )}
+      {children}
+    </div>
+  );
+}

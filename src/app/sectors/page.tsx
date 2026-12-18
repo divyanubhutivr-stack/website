@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Sector-Wise Partnerships",
-  description: "How Divyanubhuti performs in tourism sites, food chains, railway stations, malls, theme parks, temples, hotels and beaches.",
+  description: "Revenue benchmarks and setup guides for tourism sites, food & restaurant chains, railway stations, shopping malls, snow cities and temples.",
 };
 
 export default function SectorsPage() {
@@ -13,7 +13,7 @@ export default function SectorsPage() {
       <PageHero
         eyebrow="Sector-wise solutions"
         title="Wherever people wait or wander, we fit."
-        lede="Divyanubhuti thrives anywhere visitors have waiting time or leisure time. Pick your industry to see how it works — and request a plan for your venue."
+        lede="Six sectors, each with a revenue benchmark. Tap a sector to open its strategy guide: where setups succeed, what qualifies, and how to apply."
       />
       <section className="wrap py-24">
         <SectorHub />
